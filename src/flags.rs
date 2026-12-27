@@ -27,6 +27,8 @@ pub enum WindowFlag {
     Transparent,
     /// Cannot be closed, handle your own window close API
     Unclosable,
+    /// Cannot be moved, handle your own window move API
+    Unmovable,
 }
 
 impl WindowFlag {
@@ -43,6 +45,7 @@ impl WindowFlag {
             0x0100 => WindowFlag::Fullscreen,
             0x0200 => WindowFlag::Hidden,
             0x0400 => WindowFlag::Scalable,
+            0x0800 => WindowFlag::Unmovable,
             _ => return None,
         };
         Some(val)
@@ -60,6 +63,7 @@ impl WindowFlag {
             WindowFlag::Fullscreen => 0x0100,
             WindowFlag::Hidden => 0x0200,
             WindowFlag::Scalable => 0x0400,
+            WindowFlag::Unmovable => 0x0800,
         }
     }
     pub const fn try_from_byte(val: u8) -> Option<Self> {
@@ -75,6 +79,7 @@ impl WindowFlag {
             b's' => Some(WindowFlag::Scalable),
             b't' => Some(WindowFlag::Transparent),
             b'u' => Some(WindowFlag::Unclosable),
+            b'P' => Some(WindowFlag::Unmovable),
             _ => None,
         }
     }
@@ -91,6 +96,7 @@ impl WindowFlag {
             WindowFlag::Scalable => b's',
             WindowFlag::Transparent => b't',
             WindowFlag::Unclosable => b'u',
+            WindowFlag::Unmovable => b'P',
         }
     }
     const fn max_u64() -> u64 {
@@ -113,6 +119,7 @@ impl Display for WindowFlag {
             WindowFlag::Scalable => write!(f, "s"),
             WindowFlag::Transparent => write!(f, "t"),
             WindowFlag::Unclosable => write!(f, "u"),
+            WindowFlag::Unmovable => write!(f, "P"),
         }
     }
 }

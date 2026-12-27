@@ -391,6 +391,7 @@ impl Window {
             WindowFlag::Scalable => {}
             WindowFlag::Transparent => {}
             WindowFlag::Unclosable => {}
+            WindowFlag::Unmovable => {}
         }
     }
 
